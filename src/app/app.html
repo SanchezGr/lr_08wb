@@ -1,0 +1,51 @@
+<div class="container">
+  <h1>Список завдань</h1>
+
+  <div class="add-block">
+    <input
+      type="text"
+      [(ngModel)]="newTask"
+      placeholder="Введіть нове завдання"
+      (keyup.enter)="addTask()"
+    />
+    <button (click)="addTask()">Додати</button>
+  </div>
+
+  <div class="filters">
+    <button (click)="setFilter('all')" [class.active]="filter === 'all'">
+      Усі
+    </button>
+    <button (click)="setFilter('active')" [class.active]="filter === 'active'">
+      Активні
+    </button>
+    <button (click)="setFilter('completed')" [class.active]="filter === 'completed'">
+      Виконані
+    </button>
+  </div>
+
+  <p class="counter">Невиконаних завдань: {{ activeCount }}</p>
+
+  <ul>
+    <li *ngFor="let task of filteredTasks">
+      <input type="checkbox" [(ngModel)]="task.completed" />
+
+      <span
+        *ngIf="!task.editing"
+        [class.completed]="task.completed"
+      >
+        {{ task.title }}
+      </span>
+
+      <input
+        *ngIf="task.editing"
+        type="text"
+        [(ngModel)]="task.title"
+        (keyup.enter)="saveTask(task)"
+        (blur)="saveTask(task)"
+      />
+
+      <button (click)="editTask(task)" *ngIf="!task.editing">Редагувати</button>
+      <button (click)="deleteTask(task.id)">Видалити</button>
+    </li>
+  </ul>
+</div>
